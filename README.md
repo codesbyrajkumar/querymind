@@ -1,8 +1,18 @@
 # QueryMind — Agentic Business Intelligence Platform
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://querymind-rk.streamlit.app/)
+
 QueryMind is a local-first, zero-cost AI Business Intelligence platform built with **FastAPI**, **Streamlit**, **DuckDB**, **SQLGlot**, **Plotly**, and lightweight custom AI agents over direct **HTTPX** calls (without LangChain, LangGraph, CrewAI, or AutoGen).
 
 Upload CSV or Excel datasets (or explore the built-in 10,000-order synthetic dataset), ask business questions in natural language, inspect validated read-only SQL, view interactive Plotly charts, and audit every agent step and tool trace.
+
+## Live Demo
+
+Try QueryMind directly in your browser: **[https://querymind-rk.streamlit.app/](https://querymind-rk.streamlit.app/)**
+
+- **No API key required to explore:** Browse **Overview**, **Dataset Manager**, and **SQL Explorer** right away using the built-in 10,000-order synthetic dataset, or upload your own CSV/Excel files.
+- **Bring Your Own Key (BYOK) for AI Analyst:** Open **Your API Keys (Session Only)** in the sidebar and paste a free Google Gemini (and optional Groq) API key to run natural language queries. Keys remain in browser-session memory only and are not saved to disk or shared across visitors.
+- **Isolated sessions & cold wake:** Each visitor session receives an isolated DuckDB copy of the synthetic dataset. Because it runs on Streamlit Community Cloud's free tier, the app may sleep after inactivity—click the wake prompt if shown, and note that uploaded datasets and history reset on restart or sleep.
 
 ## Key Capabilities
 
@@ -219,6 +229,8 @@ docker network rm querymind-net
 
 ## Deploy Your Own Public BYOK Demo (Streamlit Community Cloud)
 
+Reference deployment: **[https://querymind-rk.streamlit.app/](https://querymind-rk.streamlit.app/)**
+
 1. Push your fork/repo to GitHub with `uv.lock` and `.python-version` committed (keep only `uv.lock`/`pyproject.toml` as the dependency definition; avoid adding a separate `requirements.txt`).
 2. Confirm `.env` and `data/*.duckdb` are ignored by Git:
    ```bash
@@ -263,4 +275,10 @@ Live LLM accuracy, latency, and unsafe SQL probe results are recorded locally in
 
 ## Troubleshooting
 
-- **`The Python request from .python-version resolved to Python 3.14...
+- **`The Python request from .python-version resolved to Python 3.14...`:** Run `uv python pin 3.12` and `uv python install 3.12`, then retry `uv sync --frozen`.
+- **`No module named backend` or `No module named scripts...`:** Run commands from the repository root using `uv run python -m ...` (for example `uv run python -m streamlit run ...` and `uv run python -m scripts.generate_dataset`).
+- **`API Offline` / `Cannot reach QueryMind API`:** In Full-Stack mode, confirm Terminal 1 (`uvicorn backend.app.main:app --host 127.0.0.1 --port 8000`) is running, or launch Option A (`streamlit_app.py`) to run without a separate backend process.
+- **HTTP `401` right after creating a Gemini key:** Newly created AI Studio auth keys can take up to a minute to activate; wait briefly and retry.
+- **HTTP `400` / `403` / `404` from Gemini or Groq:** Run `uv run python -m scripts.check_models` to confirm your key works and copy an exact active model ID. For Gemini free-tier projects, verify the project in AI Studio if prompted.
+- **HTTP `429` rate limit:** Switch to a higher-quota free model (such as `gemini-3.5-flash-lite` if available on your key), configure an optional Groq fallback, or switch to **SQL Explorer** for Manual SQL Mode.
+- **Environment changes in `.env` not reflected:** Restart `uvicorn` after editing `.env` in Full-Stack mode (or edit runtime settings temporarily inside the **Settings** page).
