@@ -1,0 +1,1627 @@
+[
+  {
+    "run_id": "showcase-discount_margin_anomaly-770f65",
+    "question": "Identify unusual discount and margin patterns by month and region.",
+    "status": "completed",
+    "sql_query": "SELECT order_month, region, ROUND(SUM(discount_amount) * 100.0 / NULLIF(SUM(gross_amount), 0), 2) AS discount_pct, ROUND(SUM(profit) * 100.0 / NULLIF(SUM(net_amount), 0), 2) AS profit_margin_pct FROM orders WHERE status IN ('Completed', 'Pending') GROUP BY order_month, region ORDER BY order_month, region",
+    "normalized_sql": "SELECT order_month, region, ROUND(SUM(discount_amount) * 100.0 / NULLIF(SUM(gross_amount), 0), 2) AS discount_pct, ROUND(SUM(profit) * 100.0 / NULLIF(SUM(net_amount), 0), 2) AS profit_margin_pct FROM orders WHERE status IN ('Completed', 'Pending') GROUP BY order_month, region ORDER BY order_month, region",
+    "sql_explanation": "Computes monthly discount percentage and profit margin per region across active orders to surface pricing or margin anomalies.",
+    "tables_used": [
+      "orders"
+    ],
+    "sql_attempts": 1,
+    "columns": [
+      "order_month",
+      "region",
+      "discount_pct",
+      "profit_margin_pct"
+    ],
+    "rows": [
+      {
+        "order_month": "2024-01",
+        "region": "Central",
+        "discount_pct": 6.84,
+        "profit_margin_pct": 54.67
+      },
+      {
+        "order_month": "2024-01",
+        "region": "East",
+        "discount_pct": 7.33,
+        "profit_margin_pct": 55.24
+      },
+      {
+        "order_month": "2024-01",
+        "region": "North",
+        "discount_pct": 7.04,
+        "profit_margin_pct": 55.96
+      },
+      {
+        "order_month": "2024-01",
+        "region": "South",
+        "discount_pct": 6.73,
+        "profit_margin_pct": 54.05
+      },
+      {
+        "order_month": "2024-01",
+        "region": "West",
+        "discount_pct": 6.81,
+        "profit_margin_pct": 55.23
+      },
+      {
+        "order_month": "2024-02",
+        "region": "Central",
+        "discount_pct": 7.31,
+        "profit_margin_pct": 57.33
+      },
+      {
+        "order_month": "2024-02",
+        "region": "East",
+        "discount_pct": 6.33,
+        "profit_margin_pct": 54.89
+      },
+      {
+        "order_month": "2024-02",
+        "region": "North",
+        "discount_pct": 6.71,
+        "profit_margin_pct": 54.41
+      },
+      {
+        "order_month": "2024-02",
+        "region": "South",
+        "discount_pct": 7.26,
+        "profit_margin_pct": 52.79
+      },
+      {
+        "order_month": "2024-02",
+        "region": "West",
+        "discount_pct": 6.17,
+        "profit_margin_pct": 56.33
+      },
+      {
+        "order_month": "2024-03",
+        "region": "Central",
+        "discount_pct": 7.02,
+        "profit_margin_pct": 54.24
+      },
+      {
+        "order_month": "2024-03",
+        "region": "East",
+        "discount_pct": 7.02,
+        "profit_margin_pct": 56.35
+      },
+      {
+        "order_month": "2024-03",
+        "region": "North",
+        "discount_pct": 7.0,
+        "profit_margin_pct": 55.93
+      },
+      {
+        "order_month": "2024-03",
+        "region": "South",
+        "discount_pct": 7.36,
+        "profit_margin_pct": 56.19
+      },
+      {
+        "order_month": "2024-03",
+        "region": "West",
+        "discount_pct": 8.04,
+        "profit_margin_pct": 54.79
+      },
+      {
+        "order_month": "2024-04",
+        "region": "Central",
+        "discount_pct": 6.99,
+        "profit_margin_pct": 54.27
+      },
+      {
+        "order_month": "2024-04",
+        "region": "East",
+        "discount_pct": 7.42,
+        "profit_margin_pct": 53.85
+      },
+      {
+        "order_month": "2024-04",
+        "region": "North",
+        "discount_pct": 7.04,
+        "profit_margin_pct": 55.22
+      },
+      {
+        "order_month": "2024-04",
+        "region": "South",
+        "discount_pct": 6.81,
+        "profit_margin_pct": 54.49
+      },
+      {
+        "order_month": "2024-04",
+        "region": "West",
+        "discount_pct": 7.73,
+        "profit_margin_pct": 56.24
+      },
+      {
+        "order_month": "2024-05",
+        "region": "Central",
+        "discount_pct": 7.03,
+        "profit_margin_pct": 56.69
+      },
+      {
+        "order_month": "2024-05",
+        "region": "East",
+        "discount_pct": 6.87,
+        "profit_margin_pct": 56.26
+      },
+      {
+        "order_month": "2024-05",
+        "region": "North",
+        "discount_pct": 6.71,
+        "profit_margin_pct": 55.2
+      },
+      {
+        "order_month": "2024-05",
+        "region": "South",
+        "discount_pct": 6.91,
+        "profit_margin_pct": 54.0
+      },
+      {
+        "order_month": "2024-05",
+        "region": "West",
+        "discount_pct": 6.89,
+        "profit_margin_pct": 55.06
+      },
+      {
+        "order_month": "2024-06",
+        "region": "Central",
+        "discount_pct": 7.21,
+        "profit_margin_pct": 55.99
+      },
+      {
+        "order_month": "2024-06",
+        "region": "East",
+        "discount_pct": 6.48,
+        "profit_margin_pct": 57.54
+      },
+      {
+        "order_month": "2024-06",
+        "region": "North",
+        "discount_pct": 7.04,
+        "profit_margin_pct": 57.34
+      },
+      {
+        "order_month": "2024-06",
+        "region": "South",
+        "discount_pct": 7.44,
+        "profit_margin_pct": 54.34
+      },
+      {
+        "order_month": "2024-06",
+        "region": "West",
+        "discount_pct": 7.21,
+        "profit_margin_pct": 55.74
+      },
+      {
+        "order_month": "2024-07",
+        "region": "Central",
+        "discount_pct": 6.09,
+        "profit_margin_pct": 54.51
+      },
+      {
+        "order_month": "2024-07",
+        "region": "East",
+        "discount_pct": 7.2,
+        "profit_margin_pct": 55.77
+      },
+      {
+        "order_month": "2024-07",
+        "region": "North",
+        "discount_pct": 7.12,
+        "profit_margin_pct": 54.02
+      },
+      {
+        "order_month": "2024-07",
+        "region": "South",
+        "discount_pct": 7.43,
+        "profit_margin_pct": 54.71
+      },
+      {
+        "order_month": "2024-07",
+        "region": "West",
+        "discount_pct": 7.21,
+        "profit_margin_pct": 54.77
+      },
+      {
+        "order_month": "2024-08",
+        "region": "Central",
+        "discount_pct": 6.92,
+        "profit_margin_pct": 55.95
+      },
+      {
+        "order_month": "2024-08",
+        "region": "East",
+        "discount_pct": 6.78,
+        "profit_margin_pct": 54.17
+      },
+      {
+        "order_month": "2024-08",
+        "region": "North",
+        "discount_pct": 7.3,
+        "profit_margin_pct": 56.73
+      },
+      {
+        "order_month": "2024-08",
+        "region": "South",
+        "discount_pct": 6.26,
+        "profit_margin_pct": 55.57
+      },
+      {
+        "order_month": "2024-08",
+        "region": "West",
+        "discount_pct": 6.9,
+        "profit_margin_pct": 55.22
+      },
+      {
+        "order_month": "2024-09",
+        "region": "Central",
+        "discount_pct": 6.74,
+        "profit_margin_pct": 54.93
+      },
+      {
+        "order_month": "2024-09",
+        "region": "East",
+        "discount_pct": 7.31,
+        "profit_margin_pct": 54.87
+      },
+      {
+        "order_month": "2024-09",
+        "region": "North",
+        "discount_pct": 7.22,
+        "profit_margin_pct": 55.47
+      },
+      {
+        "order_month": "2024-09",
+        "region": "South",
+        "discount_pct": 7.16,
+        "profit_margin_pct": 55.98
+      },
+      {
+        "order_month": "2024-09",
+        "region": "West",
+        "discount_pct": 6.5,
+        "profit_margin_pct": 54.3
+      },
+      {
+        "order_month": "2024-10",
+        "region": "Central",
+        "discount_pct": 7.01,
+        "profit_margin_pct": 57.49
+      },
+      {
+        "order_month": "2024-10",
+        "region": "East",
+        "discount_pct": 7.14,
+        "profit_margin_pct": 55.06
+      },
+      {
+        "order_month": "2024-10",
+        "region": "North",
+        "discount_pct": 6.88,
+        "profit_margin_pct": 56.87
+      },
+      {
+        "order_month": "2024-10",
+        "region": "South",
+        "discount_pct": 7.13,
+        "profit_margin_pct": 55.2
+      },
+      {
+        "order_month": "2024-10",
+        "region": "West",
+        "discount_pct": 6.89,
+        "profit_margin_pct": 53.81
+      },
+      {
+        "order_month": "2024-11",
+        "region": "Central",
+        "discount_pct": 7.04,
+        "profit_margin_pct": 54.37
+      },
+      {
+        "order_month": "2024-11",
+        "region": "East",
+        "discount_pct": 7.17,
+        "profit_margin_pct": 54.76
+      },
+      {
+        "order_month": "2024-11",
+        "region": "North",
+        "discount_pct": 7.31,
+        "profit_margin_pct": 55.79
+      },
+      {
+        "order_month": "2024-11",
+        "region": "South",
+        "discount_pct": 7.34,
+        "profit_margin_pct": 54.43
+      },
+      {
+        "order_month": "2024-11",
+        "region": "West",
+        "discount_pct": 7.26,
+        "profit_margin_pct": 54.69
+      },
+      {
+        "order_month": "2024-12",
+        "region": "Central",
+        "discount_pct": 7.09,
+        "profit_margin_pct": 55.08
+      },
+      {
+        "order_month": "2024-12",
+        "region": "East",
+        "discount_pct": 7.18,
+        "profit_margin_pct": 56.96
+      },
+      {
+        "order_month": "2024-12",
+        "region": "North",
+        "discount_pct": 7.55,
+        "profit_margin_pct": 54.63
+      },
+      {
+        "order_month": "2024-12",
+        "region": "South",
+        "discount_pct": 6.62,
+        "profit_margin_pct": 56.72
+      },
+      {
+        "order_month": "2024-12",
+        "region": "West",
+        "discount_pct": 7.28,
+        "profit_margin_pct": 54.38
+      },
+      {
+        "order_month": "2025-01",
+        "region": "Central",
+        "discount_pct": 7.19,
+        "profit_margin_pct": 55.61
+      },
+      {
+        "order_month": "2025-01",
+        "region": "East",
+        "discount_pct": 6.59,
+        "profit_margin_pct": 56.78
+      },
+      {
+        "order_month": "2025-01",
+        "region": "North",
+        "discount_pct": 6.82,
+        "profit_margin_pct": 55.72
+      },
+      {
+        "order_month": "2025-01",
+        "region": "South",
+        "discount_pct": 6.77,
+        "profit_margin_pct": 53.25
+      },
+      {
+        "order_month": "2025-01",
+        "region": "West",
+        "discount_pct": 6.98,
+        "profit_margin_pct": 55.79
+      },
+      {
+        "order_month": "2025-02",
+        "region": "Central",
+        "discount_pct": 6.93,
+        "profit_margin_pct": 56.61
+      },
+      {
+        "order_month": "2025-02",
+        "region": "East",
+        "discount_pct": 6.76,
+        "profit_margin_pct": 55.84
+      },
+      {
+        "order_month": "2025-02",
+        "region": "North",
+        "discount_pct": 7.08,
+        "profit_margin_pct": 56.53
+      },
+      {
+        "order_month": "2025-02",
+        "region": "South",
+        "discount_pct": 7.1,
+        "profit_margin_pct": 54.71
+      },
+      {
+        "order_month": "2025-02",
+        "region": "West",
+        "discount_pct": 7.47,
+        "profit_margin_pct": 55.39
+      },
+      {
+        "order_month": "2025-03",
+        "region": "Central",
+        "discount_pct": 7.27,
+        "profit_margin_pct": 55.72
+      },
+      {
+        "order_month": "2025-03",
+        "region": "East",
+        "discount_pct": 7.18,
+        "profit_margin_pct": 55.05
+      },
+      {
+        "order_month": "2025-03",
+        "region": "North",
+        "discount_pct": 7.06,
+        "profit_margin_pct": 55.4
+      },
+      {
+        "order_month": "2025-03",
+        "region": "South",
+        "discount_pct": 6.21,
+        "profit_margin_pct": 55.99
+      },
+      {
+        "order_month": "2025-03",
+        "region": "West",
+        "discount_pct": 6.87,
+        "profit_margin_pct": 54.45
+      },
+      {
+        "order_month": "2025-04",
+        "region": "Central",
+        "discount_pct": 6.46,
+        "profit_margin_pct": 56.53
+      },
+      {
+        "order_month": "2025-04",
+        "region": "East",
+        "discount_pct": 6.88,
+        "profit_margin_pct": 54.99
+      },
+      {
+        "order_month": "2025-04",
+        "region": "North",
+        "discount_pct": 7.21,
+        "profit_margin_pct": 54.64
+      },
+      {
+        "order_month": "2025-04",
+        "region": "South",
+        "discount_pct": 6.32,
+        "profit_margin_pct": 55.84
+      },
+      {
+        "order_month": "2025-04",
+        "region": "West",
+        "discount_pct": 6.48,
+        "profit_margin_pct": 54.86
+      },
+      {
+        "order_month": "2025-05",
+        "region": "Central",
+        "discount_pct": 6.63,
+        "profit_margin_pct": 56.21
+      },
+      {
+        "order_month": "2025-05",
+        "region": "East",
+        "discount_pct": 7.2,
+        "profit_margin_pct": 57.26
+      },
+      {
+        "order_month": "2025-05",
+        "region": "North",
+        "discount_pct": 6.98,
+        "profit_margin_pct": 55.43
+      },
+      {
+        "order_month": "2025-05",
+        "region": "South",
+        "discount_pct": 6.6,
+        "profit_margin_pct": 56.22
+      },
+      {
+        "order_month": "2025-05",
+        "region": "West",
+        "discount_pct": 6.68,
+        "profit_margin_pct": 53.47
+      },
+      {
+        "order_month": "2025-06",
+        "region": "Central",
+        "discount_pct": 7.77,
+        "profit_margin_pct": 54.09
+      },
+      {
+        "order_month": "2025-06",
+        "region": "East",
+        "discount_pct": 6.76,
+        "profit_margin_pct": 55.4
+      },
+      {
+        "order_month": "2025-06",
+        "region": "North",
+        "discount_pct": 7.2,
+        "profit_margin_pct": 55.93
+      },
+      {
+        "order_month": "2025-06",
+        "region": "South",
+        "discount_pct": 7.23,
+        "profit_margin_pct": 55.41
+      },
+      {
+        "order_month": "2025-06",
+        "region": "West",
+        "discount_pct": 7.52,
+        "profit_margin_pct": 55.32
+      },
+      {
+        "order_month": "2025-07",
+        "region": "Central",
+        "discount_pct": 7.15,
+        "profit_margin_pct": 55.32
+      },
+      {
+        "order_month": "2025-07",
+        "region": "East",
+        "discount_pct": 39.56,
+        "profit_margin_pct": 31.63
+      },
+      {
+        "order_month": "2025-07",
+        "region": "North",
+        "discount_pct": 6.95,
+        "profit_margin_pct": 55.99
+      },
+      {
+        "order_month": "2025-07",
+        "region": "South",
+        "discount_pct": 7.36,
+        "profit_margin_pct": 55.21
+      },
+      {
+        "order_month": "2025-07",
+        "region": "West",
+        "discount_pct": 7.6,
+        "profit_margin_pct": 53.28
+      },
+      {
+        "order_month": "2025-08",
+        "region": "Central",
+        "discount_pct": 7.13,
+        "profit_margin_pct": 54.3
+      },
+      {
+        "order_month": "2025-08",
+        "region": "East",
+        "discount_pct": 7.07,
+        "profit_margin_pct": 56.97
+      },
+      {
+        "order_month": "2025-08",
+        "region": "North",
+        "discount_pct": 7.2,
+        "profit_margin_pct": 53.71
+      },
+      {
+        "order_month": "2025-08",
+        "region": "South",
+        "discount_pct": 6.31,
+        "profit_margin_pct": 56.54
+      },
+      {
+        "order_month": "2025-08",
+        "region": "West",
+        "discount_pct": 6.87,
+        "profit_margin_pct": 55.79
+      },
+      {
+        "order_month": "2025-09",
+        "region": "Central",
+        "discount_pct": 7.56,
+        "profit_margin_pct": 55.61
+      },
+      {
+        "order_month": "2025-09",
+        "region": "East",
+        "discount_pct": 6.72,
+        "profit_margin_pct": 54.66
+      },
+      {
+        "order_month": "2025-09",
+        "region": "North",
+        "discount_pct": 7.58,
+        "profit_margin_pct": 55.06
+      },
+      {
+        "order_month": "2025-09",
+        "region": "South",
+        "discount_pct": 7.38,
+        "profit_margin_pct": 55.13
+      },
+      {
+        "order_month": "2025-09",
+        "region": "West",
+        "discount_pct": 7.13,
+        "profit_margin_pct": 56.21
+      },
+      {
+        "order_month": "2025-10",
+        "region": "Central",
+        "discount_pct": 7.19,
+        "profit_margin_pct": 55.42
+      },
+      {
+        "order_month": "2025-10",
+        "region": "East",
+        "discount_pct": 7.02,
+        "profit_margin_pct": 56.49
+      },
+      {
+        "order_month": "2025-10",
+        "region": "North",
+        "discount_pct": 6.96,
+        "profit_margin_pct": 54.74
+      },
+      {
+        "order_month": "2025-10",
+        "region": "South",
+        "discount_pct": 6.49,
+        "profit_margin_pct": 55.35
+      },
+      {
+        "order_month": "2025-10",
+        "region": "West",
+        "discount_pct": 6.71,
+        "profit_margin_pct": 56.31
+      },
+      {
+        "order_month": "2025-11",
+        "region": "Central",
+        "discount_pct": 7.24,
+        "profit_margin_pct": 55.78
+      },
+      {
+        "order_month": "2025-11",
+        "region": "East",
+        "discount_pct": 7.25,
+        "profit_margin_pct": 55.56
+      },
+      {
+        "order_month": "2025-11",
+        "region": "North",
+        "discount_pct": 7.13,
+        "profit_margin_pct": 55.61
+      },
+      {
+        "order_month": "2025-11",
+        "region": "South",
+        "discount_pct": 6.8,
+        "profit_margin_pct": 54.77
+      },
+      {
+        "order_month": "2025-11",
+        "region": "West",
+        "discount_pct": 7.05,
+        "profit_margin_pct": 55.27
+      },
+      {
+        "order_month": "2025-12",
+        "region": "Central",
+        "discount_pct": 7.15,
+        "profit_margin_pct": 56.55
+      },
+      {
+        "order_month": "2025-12",
+        "region": "East",
+        "discount_pct": 6.43,
+        "profit_margin_pct": 55.51
+      },
+      {
+        "order_month": "2025-12",
+        "region": "North",
+        "discount_pct": 6.71,
+        "profit_margin_pct": 55.99
+      },
+      {
+        "order_month": "2025-12",
+        "region": "South",
+        "discount_pct": 7.05,
+        "profit_margin_pct": 55.43
+      },
+      {
+        "order_month": "2025-12",
+        "region": "West",
+        "discount_pct": 7.28,
+        "profit_margin_pct": 55.37
+      }
+    ],
+    "row_count": 120,
+    "truncated": false,
+    "stats": {
+      "row_count": 120,
+      "column_count": 4,
+      "date_columns": [
+        "order_month"
+      ],
+      "numeric_columns": [
+        "discount_pct",
+        "profit_margin_pct"
+      ],
+      "categorical_columns": [
+        "region"
+      ],
+      "numeric_summary": [
+        {
+          "column": "discount_pct",
+          "count": 120,
+          "null_count": 0,
+          "sum": 874.01,
+          "mean": 7.2834,
+          "median": 7.045,
+          "std": 2.9915,
+          "min": 6.09,
+          "max": 39.56,
+          "q1": 6.8075,
+          "q3": 7.2225,
+          "outlier_count": 4,
+          "outlier_values": [
+            6.17,
+            8.04,
+            6.09,
+            39.56
+          ]
+        },
+        {
+          "column": "profit_margin_pct",
+          "count": 120,
+          "null_count": 0,
+          "sum": 6621.84,
+          "mean": 55.182,
+          "median": 55.38,
+          "std": 2.3716,
+          "min": 31.63,
+          "max": 57.54,
+          "q1": 54.705,
+          "q3": 55.99,
+          "outlier_count": 1,
+          "outlier_values": [
+            31.63
+          ]
+        }
+      ],
+      "categorical_summary": [
+        {
+          "column": "region",
+          "distinct_count": 5,
+          "top_values": [
+            {
+              "value": "Central",
+              "count": 24
+            },
+            {
+              "value": "East",
+              "count": 24
+            },
+            {
+              "value": "North",
+              "count": 24
+            },
+            {
+              "value": "South",
+              "count": 24
+            },
+            {
+              "value": "West",
+              "count": 24
+            }
+          ]
+        }
+      ],
+      "trend": {
+        "time_column": "order_month",
+        "metric_column": "discount_pct",
+        "periods": 120,
+        "start_period": "2024-01",
+        "start_value": 6.84,
+        "end_period": "2025-12",
+        "end_value": 7.28,
+        "abs_change": 0.44,
+        "pct_change": 6.4327,
+        "direction": "upward",
+        "max_drop_period": "2025-07",
+        "max_drop_pct": -82.4317,
+        "max_gain_period": "2025-07",
+        "max_gain_pct": 453.2867
+      },
+      "concentration": {
+        "label_column": "region",
+        "metric_column": "discount_pct",
+        "top_label": "East",
+        "top_value": 199.65,
+        "total_value": 874.01,
+        "top_share_pct": 22.843,
+        "top3_share_pct": 61.6675
+      }
+    },
+    "analysis": {
+      "summary": "Analyzed 120 returned row(s) for 'Identify unusual discount and margin patterns by month and region.'. discount_pct spans 6.09 to 39.56 (mean 7.28, median 7.04).",
+      "insights": [
+        "discount_pct spans 6.09 to 39.56 (mean 7.28, median 7.04).",
+        "Sum of discount_pct across returned rows is 874.01.",
+        "East leads region with 22.84% of discount_pct (top 3 share: 61.67%).",
+        "discount_pct moved upward from 2024-01 (6.84) to 2025-12 (7.28), change +6.43%."
+      ],
+      "anomalies": [
+        "discount_pct has 4 IQR outlier(s) (sample: 6.17, 8.04, 6.09).",
+        "profit_margin_pct has 1 IQR outlier(s) (sample: 31.63).",
+        "Sharpest drop in 2025-07 (-82.43% vs prior period)."
+      ],
+      "recommendations": [
+        "Drill into flagged outlier periods or segments to verify discount or cost drivers."
+      ],
+      "caveats": [
+        "Generated via deterministic statistical engine without LLM narration."
+      ],
+      "generated_by": "deterministic"
+    },
+    "chart_spec": {
+      "chart_type": "line",
+      "title": "Identify unusual discount and margin patterns by month and region.",
+      "x_column": "order_month",
+      "y_column": "discount_pct",
+      "color_column": "region",
+      "reason": "Time-indexed metric best shown as a line trend.",
+      "generated_by": "deterministic"
+    },
+    "provider": "showcase",
+    "model": "deterministic-replay",
+    "llm_calls": 0,
+    "tool_calls": 5,
+    "max_llm_calls": 4,
+    "max_tool_calls": 6,
+    "total_latency_ms": 442.97,
+    "fallback_mode": "precomputed_showcase",
+    "error_message": null,
+    "agent_statuses": [
+      {
+        "agent_name": "orchestrator",
+        "status": "success",
+        "latency_ms": 72.98,
+        "notes": "discovered 5 tables"
+      },
+      {
+        "agent_name": "sql_agent",
+        "status": "fallback",
+        "latency_ms": 363.46,
+        "notes": "precomputed verified SQL (120 rows)"
+      },
+      {
+        "agent_name": "analysis_agent",
+        "status": "fallback",
+        "latency_ms": 5.42,
+        "notes": "deterministic statistical insights generated"
+      },
+      {
+        "agent_name": "viz_agent",
+        "status": "fallback",
+        "latency_ms": 0.24,
+        "notes": "deterministic chart spec: line"
+      }
+    ],
+    "tool_traces": [
+      {
+        "step_order": 1,
+        "agent_name": "orchestrator",
+        "tool_name": "inspect_schema",
+        "status": "success",
+        "input_summary": "",
+        "output_summary": "tables=5 (customers, order_items, orders, payments, products)",
+        "latency_ms": 72.98,
+        "error_message": null
+      },
+      {
+        "step_order": 2,
+        "agent_name": "sql_agent",
+        "tool_name": "validate_sql",
+        "status": "success",
+        "input_summary": "max_rows=500, question=Identify unusual discount and margin patterns by m, sql=SELECT order_month, region, ROUND(SUM(discount_amount) * 100.0 / NULLIF(SUM(gross_amount),",
+        "output_summary": "valid=True tables=orders limit=500",
+        "latency_ms": 156.98,
+        "error_message": null
+      },
+      {
+        "step_order": 3,
+        "agent_name": "sql_agent",
+        "tool_name": "execute_readonly_sql",
+        "status": "success",
+        "input_summary": "max_rows=500, model=deterministic-replay, provider=showcase, question=Identify unusual discount and margin patterns by m, sql=SELECT order_month, region, ROUND(SUM(discount_amount) * 100.0 / NULLIF(SUM(gross_amount),",
+        "output_summary": "rows=120 truncated=False",
+        "latency_ms": 206.48,
+        "error_message": null
+      },
+      {
+        "step_order": 4,
+        "agent_name": "analysis_agent",
+        "tool_name": "calculate_statistics",
+        "status": "success",
+        "input_summary": "columns=4, rows=[120 items]",
+        "output_summary": "rows=120 numeric_cols=2",
+        "latency_ms": 5.42,
+        "error_message": null
+      },
+      {
+        "step_order": 5,
+        "agent_name": "viz_agent",
+        "tool_name": "generate_chart",
+        "status": "success",
+        "input_summary": "columns=4, question=Identify unusual discount and margin patterns by m, rows=[120 items]",
+        "output_summary": "chart=line x=order_month y=discount_pct",
+        "latency_ms": 0.24,
+        "error_message": null
+      }
+    ],
+    "showcase": true,
+    "showcase_id": "discount_margin_anomaly",
+    "showcase_label": "Discount & Margin Anomaly"
+  },
+  {
+    "run_id": "showcase-regional_sales_profit-2aebea",
+    "question": "Compare sales and profit across regions.",
+    "status": "completed",
+    "sql_query": "SELECT region, ROUND(SUM(net_amount), 2) AS total_revenue, ROUND(SUM(profit), 2) AS total_profit, COUNT(*) AS order_count, ROUND(SUM(profit) * 100.0 / NULLIF(SUM(net_amount), 0), 2) AS margin_pct FROM orders WHERE status IN ('Completed', 'Pending') GROUP BY region ORDER BY total_revenue DESC",
+    "normalized_sql": "SELECT region, ROUND(SUM(net_amount), 2) AS total_revenue, ROUND(SUM(profit), 2) AS total_profit, COUNT(*) AS order_count, ROUND(SUM(profit) * 100.0 / NULLIF(SUM(net_amount), 0), 2) AS margin_pct FROM orders WHERE status IN ('Completed', 'Pending') GROUP BY region ORDER BY total_revenue DESC",
+    "sql_explanation": "Aggregates net revenue, total profit, order count, and profit margin by region for completed and pending orders.",
+    "tables_used": [
+      "orders"
+    ],
+    "sql_attempts": 1,
+    "columns": [
+      "region",
+      "total_revenue",
+      "total_profit",
+      "order_count",
+      "margin_pct"
+    ],
+    "rows": [
+      {
+        "region": "North",
+        "total_revenue": 10744661.53,
+        "total_profit": 5961426.39,
+        "order_count": 2271,
+        "margin_pct": 55.48
+      },
+      {
+        "region": "South",
+        "total_revenue": 9618643.76,
+        "total_profit": 5305483.57,
+        "order_count": 1959,
+        "margin_pct": 55.16
+      },
+      {
+        "region": "West",
+        "total_revenue": 8849692.01,
+        "total_profit": 4872589.9,
+        "order_count": 1801,
+        "margin_pct": 55.06
+      },
+      {
+        "region": "East",
+        "total_revenue": 7615509.26,
+        "total_profit": 4182714.54,
+        "order_count": 1559,
+        "margin_pct": 54.92
+      },
+      {
+        "region": "Central",
+        "total_revenue": 6649532.31,
+        "total_profit": 3698416.15,
+        "order_count": 1401,
+        "margin_pct": 55.62
+      }
+    ],
+    "row_count": 5,
+    "truncated": false,
+    "stats": {
+      "row_count": 5,
+      "column_count": 5,
+      "date_columns": [],
+      "numeric_columns": [
+        "total_revenue",
+        "total_profit",
+        "order_count",
+        "margin_pct"
+      ],
+      "categorical_columns": [
+        "region"
+      ],
+      "numeric_summary": [
+        {
+          "column": "total_revenue",
+          "count": 5,
+          "null_count": 0,
+          "sum": 43478038.87,
+          "mean": 8695607.774,
+          "median": 8849692.01,
+          "std": 1614573.9595,
+          "min": 6649532.31,
+          "max": 10744661.53,
+          "q1": 7615509.26,
+          "q3": 9618643.76,
+          "outlier_count": 0,
+          "outlier_values": []
+        },
+        {
+          "column": "total_profit",
+          "count": 5,
+          "null_count": 0,
+          "sum": 24020630.55,
+          "mean": 4804126.11,
+          "median": 4872589.9,
+          "std": 895005.2215,
+          "min": 3698416.15,
+          "max": 5961426.39,
+          "q1": 4182714.54,
+          "q3": 5305483.57,
+          "outlier_count": 0,
+          "outlier_values": []
+        },
+        {
+          "column": "order_count",
+          "count": 5,
+          "null_count": 0,
+          "sum": 8991.0,
+          "mean": 1798.2,
+          "median": 1801.0,
+          "std": 340.7304,
+          "min": 1401.0,
+          "max": 2271.0,
+          "q1": 1559.0,
+          "q3": 1959.0,
+          "outlier_count": 0,
+          "outlier_values": []
+        },
+        {
+          "column": "margin_pct",
+          "count": 5,
+          "null_count": 0,
+          "sum": 276.24,
+          "mean": 55.248,
+          "median": 55.16,
+          "std": 0.2928,
+          "min": 54.92,
+          "max": 55.62,
+          "q1": 55.06,
+          "q3": 55.48,
+          "outlier_count": 0,
+          "outlier_values": []
+        }
+      ],
+      "categorical_summary": [
+        {
+          "column": "region",
+          "distinct_count": 5,
+          "top_values": [
+            {
+              "value": "North",
+              "count": 1
+            },
+            {
+              "value": "South",
+              "count": 1
+            },
+            {
+              "value": "West",
+              "count": 1
+            },
+            {
+              "value": "East",
+              "count": 1
+            },
+            {
+              "value": "Central",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "trend": null,
+      "concentration": {
+        "label_column": "region",
+        "metric_column": "total_revenue",
+        "top_label": "North",
+        "top_value": 10744661.53,
+        "total_value": 43478038.87,
+        "top_share_pct": 24.7128,
+        "top3_share_pct": 67.1902
+      }
+    },
+    "analysis": {
+      "summary": "Analyzed 5 returned row(s) for 'Compare sales and profit across regions.'. total_revenue spans 6,649,532.31 to 10,744,661.53 (mean 8,695,607.77, median 8,849,692.01).",
+      "insights": [
+        "total_revenue spans 6,649,532.31 to 10,744,661.53 (mean 8,695,607.77, median 8,849,692.01).",
+        "Sum of total_revenue across returned rows is 43,478,038.87.",
+        "North leads region with 24.71% of total_revenue (top 3 share: 67.19%)."
+      ],
+      "anomalies": [],
+      "recommendations": [],
+      "caveats": [
+        "Generated via deterministic statistical engine without LLM narration."
+      ],
+      "generated_by": "deterministic"
+    },
+    "chart_spec": {
+      "chart_type": "bar",
+      "title": "Compare sales and profit across regions.",
+      "x_column": "region",
+      "y_column": "total_revenue",
+      "color_column": null,
+      "reason": "Categorical comparison rendered as a bar chart.",
+      "generated_by": "deterministic"
+    },
+    "provider": "showcase",
+    "model": "deterministic-replay",
+    "llm_calls": 0,
+    "tool_calls": 5,
+    "max_llm_calls": 4,
+    "max_tool_calls": 6,
+    "total_latency_ms": 265.2,
+    "fallback_mode": "precomputed_showcase",
+    "error_message": null,
+    "agent_statuses": [
+      {
+        "agent_name": "orchestrator",
+        "status": "success",
+        "latency_ms": 69.24,
+        "notes": "discovered 5 tables"
+      },
+      {
+        "agent_name": "sql_agent",
+        "status": "fallback",
+        "latency_ms": 192.93,
+        "notes": "precomputed verified SQL (5 rows)"
+      },
+      {
+        "agent_name": "analysis_agent",
+        "status": "fallback",
+        "latency_ms": 2.44,
+        "notes": "deterministic statistical insights generated"
+      },
+      {
+        "agent_name": "viz_agent",
+        "status": "fallback",
+        "latency_ms": 0.1,
+        "notes": "deterministic chart spec: bar"
+      }
+    ],
+    "tool_traces": [
+      {
+        "step_order": 1,
+        "agent_name": "orchestrator",
+        "tool_name": "inspect_schema",
+        "status": "success",
+        "input_summary": "",
+        "output_summary": "tables=5 (customers, order_items, orders, payments, products)",
+        "latency_ms": 69.24,
+        "error_message": null
+      },
+      {
+        "step_order": 2,
+        "agent_name": "sql_agent",
+        "tool_name": "validate_sql",
+        "status": "success",
+        "input_summary": "max_rows=500, question=Compare sales and profit across regions., sql=SELECT region, ROUND(SUM(net_amount), 2) AS total_revenue, ROUND(SUM(profit), 2) AS total_",
+        "output_summary": "valid=True tables=orders limit=500",
+        "latency_ms": 52.38,
+        "error_message": null
+      },
+      {
+        "step_order": 3,
+        "agent_name": "sql_agent",
+        "tool_name": "execute_readonly_sql",
+        "status": "success",
+        "input_summary": "max_rows=500, model=deterministic-replay, provider=showcase, question=Compare sales and profit across regions., sql=SELECT region, ROUND(SUM(net_amount), 2) AS total_revenue, ROUND(SUM(profit), 2) AS total_",
+        "output_summary": "rows=5 truncated=False",
+        "latency_ms": 140.55,
+        "error_message": null
+      },
+      {
+        "step_order": 4,
+        "agent_name": "analysis_agent",
+        "tool_name": "calculate_statistics",
+        "status": "success",
+        "input_summary": "columns=5, rows=[5 items]",
+        "output_summary": "rows=5 numeric_cols=4",
+        "latency_ms": 2.44,
+        "error_message": null
+      },
+      {
+        "step_order": 5,
+        "agent_name": "viz_agent",
+        "tool_name": "generate_chart",
+        "status": "success",
+        "input_summary": "columns=5, question=Compare sales and profit across regions., rows=[5 items]",
+        "output_summary": "chart=bar x=region y=total_revenue",
+        "latency_ms": 0.1,
+        "error_message": null
+      }
+    ],
+    "showcase": true,
+    "showcase_id": "regional_sales_profit",
+    "showcase_label": "Regional Sales & Profit"
+  },
+  {
+    "run_id": "showcase-monthly_profit_growth-aa1b73",
+    "question": "What is our monthly profit growth?",
+    "status": "completed",
+    "sql_query": "WITH monthly AS (SELECT order_month, ROUND(SUM(profit), 2) AS total_profit, ROUND(SUM(net_amount), 2) AS total_revenue FROM orders WHERE status IN ('Completed', 'Pending') GROUP BY order_month) SELECT order_month, total_profit, total_revenue, ROUND((total_profit - LAG(total_profit) OVER (ORDER BY order_month)) * 100.0 / NULLIF(ABS(LAG(total_profit) OVER (ORDER BY order_month)), 0), 2) AS mom_growth_pct FROM monthly ORDER BY order_month",
+    "normalized_sql": "WITH monthly AS (SELECT order_month, ROUND(SUM(profit), 2) AS total_profit, ROUND(SUM(net_amount), 2) AS total_revenue FROM orders WHERE status IN ('Completed', 'Pending') GROUP BY order_month) SELECT order_month, total_profit, total_revenue, ROUND((total_profit - LAG(total_profit) OVER (ORDER BY order_month)) * 100.0 / NULLIF(ABS(LAG(total_profit) OVER (ORDER BY order_month)), 0), 2) AS mom_growth_pct FROM monthly ORDER BY order_month",
+    "sql_explanation": "Calculates monthly total profit, total revenue, and month-over-month profit growth percentage using a DuckDB LAG window function.",
+    "tables_used": [
+      "orders"
+    ],
+    "sql_attempts": 1,
+    "columns": [
+      "order_month",
+      "total_profit",
+      "total_revenue",
+      "mom_growth_pct"
+    ],
+    "rows": [
+      {
+        "order_month": "2024-01",
+        "total_profit": 790487.86,
+        "total_revenue": 1435779.5,
+        "mom_growth_pct": null
+      },
+      {
+        "order_month": "2024-02",
+        "total_profit": 784367.3,
+        "total_revenue": 1424875.83,
+        "mom_growth_pct": -0.77
+      },
+      {
+        "order_month": "2024-03",
+        "total_profit": 794719.6,
+        "total_revenue": 1429600.55,
+        "mom_growth_pct": 1.32
+      },
+      {
+        "order_month": "2024-04",
+        "total_profit": 724026.47,
+        "total_revenue": 1318357.58,
+        "mom_growth_pct": -8.9
+      },
+      {
+        "order_month": "2024-05",
+        "total_profit": 968552.86,
+        "total_revenue": 1751607.49,
+        "mom_growth_pct": 33.77
+      },
+      {
+        "order_month": "2024-06",
+        "total_profit": 1010784.59,
+        "total_revenue": 1802060.9,
+        "mom_growth_pct": 4.36
+      },
+      {
+        "order_month": "2024-07",
+        "total_profit": 874362.32,
+        "total_revenue": 1597424.09,
+        "mom_growth_pct": -13.5
+      },
+      {
+        "order_month": "2024-08",
+        "total_profit": 907117.13,
+        "total_revenue": 1633635.82,
+        "mom_growth_pct": 3.75
+      },
+      {
+        "order_month": "2024-09",
+        "total_profit": 931128.34,
+        "total_revenue": 1688160.99,
+        "mom_growth_pct": 2.65
+      },
+      {
+        "order_month": "2024-10",
+        "total_profit": 1065745.44,
+        "total_revenue": 1916224.01,
+        "mom_growth_pct": 14.46
+      },
+      {
+        "order_month": "2024-11",
+        "total_profit": 1074805.03,
+        "total_revenue": 1959382.77,
+        "mom_growth_pct": 0.85
+      },
+      {
+        "order_month": "2024-12",
+        "total_profit": 1318901.94,
+        "total_revenue": 2374038.43,
+        "mom_growth_pct": 22.71
+      },
+      {
+        "order_month": "2025-01",
+        "total_profit": 736599.21,
+        "total_revenue": 1334669.5,
+        "mom_growth_pct": -44.15
+      },
+      {
+        "order_month": "2025-02",
+        "total_profit": 964565.82,
+        "total_revenue": 1728945.02,
+        "mom_growth_pct": 30.95
+      },
+      {
+        "order_month": "2025-03",
+        "total_profit": 979259.48,
+        "total_revenue": 1770954.56,
+        "mom_growth_pct": 1.52
+      },
+      {
+        "order_month": "2025-04",
+        "total_profit": 1059560.46,
+        "total_revenue": 1914581.04,
+        "mom_growth_pct": 8.2
+      },
+      {
+        "order_month": "2025-05",
+        "total_profit": 952385.94,
+        "total_revenue": 1716309.5,
+        "mom_growth_pct": -10.11
+      },
+      {
+        "order_month": "2025-06",
+        "total_profit": 1054636.86,
+        "total_revenue": 1904534.6,
+        "mom_growth_pct": 10.74
+      },
+      {
+        "order_month": "2025-07",
+        "total_profit": 932499.59,
+        "total_revenue": 1794519.05,
+        "mom_growth_pct": -11.58
+      },
+      {
+        "order_month": "2025-08",
+        "total_profit": 1040798.27,
+        "total_revenue": 1878708.03,
+        "mom_growth_pct": 11.61
+      },
+      {
+        "order_month": "2025-09",
+        "total_profit": 1120601.88,
+        "total_revenue": 2024479.92,
+        "mom_growth_pct": 7.67
+      },
+      {
+        "order_month": "2025-10",
+        "total_profit": 1211999.31,
+        "total_revenue": 2180020.52,
+        "mom_growth_pct": 8.16
+      },
+      {
+        "order_month": "2025-11",
+        "total_profit": 1270784.43,
+        "total_revenue": 2295651.9,
+        "mom_growth_pct": 4.85
+      },
+      {
+        "order_month": "2025-12",
+        "total_profit": 1451940.42,
+        "total_revenue": 2603517.27,
+        "mom_growth_pct": 14.26
+      }
+    ],
+    "row_count": 24,
+    "truncated": false,
+    "stats": {
+      "row_count": 24,
+      "column_count": 4,
+      "date_columns": [
+        "order_month"
+      ],
+      "numeric_columns": [
+        "total_profit",
+        "total_revenue",
+        "mom_growth_pct"
+      ],
+      "categorical_columns": [],
+      "numeric_summary": [
+        {
+          "column": "total_profit",
+          "count": 24,
+          "null_count": 0,
+          "sum": 24020630.55,
+          "mean": 1000859.6063,
+          "median": 973906.17,
+          "std": 183410.0803,
+          "min": 724026.47,
+          "max": 1451940.42,
+          "q1": 898928.4275,
+          "q3": 1068010.3375,
+          "outlier_count": 1,
+          "outlier_values": [
+            1451940.42
+          ]
+        },
+        {
+          "column": "total_revenue",
+          "count": 24,
+          "null_count": 0,
+          "sum": 43478038.87,
+          "mean": 1811584.9529,
+          "median": 1782736.805,
+          "std": 325520.0433,
+          "min": 1318357.58,
+          "max": 2603517.27,
+          "q1": 1624582.8875,
+          "q3": 1927013.7,
+          "outlier_count": 1,
+          "outlier_values": [
+            2603517.27
+          ]
+        },
+        {
+          "column": "mom_growth_pct",
+          "count": 23,
+          "null_count": 1,
+          "sum": 92.82,
+          "mean": 4.0357,
+          "median": 4.36,
+          "std": 15.9697,
+          "min": -44.15,
+          "max": 33.77,
+          "q1": 0.04,
+          "q3": 11.175,
+          "outlier_count": 3,
+          "outlier_values": [
+            33.77,
+            -44.15,
+            30.95
+          ]
+        }
+      ],
+      "categorical_summary": [],
+      "trend": {
+        "time_column": "order_month",
+        "metric_column": "total_profit",
+        "periods": 24,
+        "start_period": "2024-01",
+        "start_value": 790487.86,
+        "end_period": "2025-12",
+        "end_value": 1451940.42,
+        "abs_change": 661452.56,
+        "pct_change": 83.6765,
+        "direction": "upward",
+        "max_drop_period": "2025-01",
+        "max_drop_pct": -44.1506,
+        "max_gain_period": "2024-05",
+        "max_gain_pct": 33.7731
+      },
+      "concentration": null
+    },
+    "analysis": {
+      "summary": "Analyzed 24 returned row(s) for 'What is our monthly profit growth?'. total_profit spans 724,026.47 to 1,451,940.42 (mean 1,000,859.61, median 973,906.17).",
+      "insights": [
+        "total_profit spans 724,026.47 to 1,451,940.42 (mean 1,000,859.61, median 973,906.17).",
+        "Sum of total_profit across returned rows is 24,020,630.55.",
+        "total_profit moved upward from 2024-01 (790,487.86) to 2025-12 (1,451,940.42), change +83.68%."
+      ],
+      "anomalies": [
+        "total_profit has 1 IQR outlier(s) (sample: 1,451,940.42).",
+        "total_revenue has 1 IQR outlier(s) (sample: 2,603,517.27).",
+        "mom_growth_pct has 3 IQR outlier(s) (sample: 33.77, -44.15, 30.95).",
+        "Sharpest drop in 2025-01 (-44.15% vs prior period)."
+      ],
+      "recommendations": [
+        "Drill into flagged outlier periods or segments to verify discount or cost drivers."
+      ],
+      "caveats": [
+        "Generated via deterministic statistical engine without LLM narration."
+      ],
+      "generated_by": "deterministic"
+    },
+    "chart_spec": {
+      "chart_type": "line",
+      "title": "What is our monthly profit growth?",
+      "x_column": "order_month",
+      "y_column": "total_profit",
+      "color_column": null,
+      "reason": "Time-indexed metric best shown as a line trend.",
+      "generated_by": "deterministic"
+    },
+    "provider": "showcase",
+    "model": "deterministic-replay",
+    "llm_calls": 0,
+    "tool_calls": 5,
+    "max_llm_calls": 4,
+    "max_tool_calls": 6,
+    "total_latency_ms": 289.65,
+    "fallback_mode": "precomputed_showcase",
+    "error_message": null,
+    "agent_statuses": [
+      {
+        "agent_name": "orchestrator",
+        "status": "success",
+        "latency_ms": 77.68,
+        "notes": "discovered 5 tables"
+      },
+      {
+        "agent_name": "sql_agent",
+        "status": "fallback",
+        "latency_ms": 208.57,
+        "notes": "precomputed verified SQL (24 rows)"
+      },
+      {
+        "agent_name": "analysis_agent",
+        "status": "fallback",
+        "latency_ms": 2.84,
+        "notes": "deterministic statistical insights generated"
+      },
+      {
+        "agent_name": "viz_agent",
+        "status": "fallback",
+        "latency_ms": 0.1,
+        "notes": "deterministic chart spec: line"
+      }
+    ],
+    "tool_traces": [
+      {
+        "step_order": 1,
+        "agent_name": "orchestrator",
+        "tool_name": "inspect_schema",
+        "status": "success",
+        "input_summary": "",
+        "output_summary": "tables=5 (customers, order_items, orders, payments, products)",
+        "latency_ms": 77.68,
+        "error_message": null
+      },
+      {
+        "step_order": 2,
+        "agent_name": "sql_agent",
+        "tool_name": "validate_sql",
+        "status": "success",
+        "input_summary": "max_rows=500, question=What is our monthly profit growth?, sql=WITH monthly AS (SELECT order_month, ROUND(SUM(profit), 2) AS total_profit, ROUND(SUM(net_",
+        "output_summary": "valid=True tables=orders limit=500",
+        "latency_ms": 56.32,
+        "error_message": null
+      },
+      {
+        "step_order": 3,
+        "agent_name": "sql_agent",
+        "tool_name": "execute_readonly_sql",
+        "status": "success",
+        "input_summary": "max_rows=500, model=deterministic-replay, provider=showcase, question=What is our monthly profit growth?, sql=WITH monthly AS (SELECT order_month, ROUND(SUM(profit), 2) AS total_profit, ROUND(SUM(net_",
+        "output_summary": "rows=24 truncated=False",
+        "latency_ms": 152.25,
+        "error_message": null
+      },
+      {
+        "step_order": 4,
+        "agent_name": "analysis_agent",
+        "tool_name": "calculate_statistics",
+        "status": "success",
+        "input_summary": "columns=4, rows=[24 items]",
+        "output_summary": "rows=24 numeric_cols=3",
+        "latency_ms": 2.84,
+        "error_message": null
+      },
+      {
+        "step_order": 5,
+        "agent_name": "viz_agent",
+        "tool_name": "generate_chart",
+        "status": "success",
+        "input_summary": "columns=4, question=What is our monthly profit growth?, rows=[24 items]",
+        "output_summary": "chart=line x=order_month y=total_profit",
+        "latency_ms": 0.1,
+        "error_message": null
+      }
+    ],
+    "showcase": true,
+    "showcase_id": "monthly_profit_growth",
+    "showcase_label": "Monthly Profit Growth"
+  }
+]
