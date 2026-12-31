@@ -1,4 +1,5 @@
 import html
+import os
 
 import pandas as pd
 import plotly.express as px
@@ -6,6 +7,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from frontend.client import QueryMindClient
+from frontend.local_client import LocalQueryMindClient
 
 CUSTOM_CSS = """
 <style>
@@ -124,8 +126,19 @@ CUSTOM_CSS = """
 """
 
 
-def get_client() -> QueryMindClient:
-    return QueryMindClient()
+def is_api_mode() -> bool:
+    mode = os.getenv("QUERYMIND_MODE", "").strip().lower()
+    if mode == "api":
+        return True
+    if mode == "local":
+        return False
+    return bool(os.getenv("QUERYMIND_API_URL", "").strip())
+
+
+def get_client() -> QueryMindClient | LocalQueryMindClient:
+    if is_api_mode():
+        return QueryMindClient()
+    return LocalQueryMindClient()
 
 
 def inject_theme() -> None:
@@ -135,17 +148,27 @@ def inject_theme() -> None:
 def render_brand_bar(
     api_online: bool = True,
     primary_provider: str = "gemini",
+    byok_mode: bool = False,
+    key_ready: bool = False,
 ) -> None:
-    status_badge = (
-        render_badge("API Online", "ok")
-        if api_online
-        else render_badge("API Offline", "error")
-    )
-    mode_badge = (
-        render_badge(f"Provider: {primary_provider.upper()}", "neutral")
-        if api_online
-        else render_badge("Backend Unavailable", "warn")
-    )
+    if byok_mode:
+        status_badge = (
+            render_badge("BYOK Key Ready", "ok")
+            if key_ready
+            else render_badge("Add Key or Use SQL Mode", "warn")
+        )
+        mode_badge = render_badge(f"Provider: {primary_provider.upper()}", "neutral")
+    else:
+        status_badge = (
+            render_badge("API Online", "ok")
+            if api_online
+            else render_badge("API Offline", "error")
+        )
+        mode_badge = (
+            render_badge(f"Provider: {primary_provider.upper()}", "neutral")
+            if api_online
+            else render_badge("Backend Unavailable", "warn")
+        )
     html_block = (
         '<div class="qm-topbar">'
         '<div class="qm-brand-group">'
