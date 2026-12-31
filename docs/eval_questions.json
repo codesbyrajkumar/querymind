@@ -1,0 +1,74 @@
+[
+  {
+    "id": "Q01",
+    "category": "ranking",
+    "question": "Which top 10 products generated the highest revenue?",
+    "ground_truth_sql": "SELECT p.product_name, ROUND(SUM(oi.line_revenue), 2) AS total_revenue FROM order_items oi JOIN products p ON oi.product_id = p.product_id JOIN orders o ON oi.order_id = o.order_id WHERE o.status IN ('Completed', 'Pending') GROUP BY p.product_name ORDER BY total_revenue DESC LIMIT 10"
+  },
+  {
+    "id": "Q02",
+    "category": "time_series",
+    "question": "What is our monthly profit and total revenue trend?",
+    "ground_truth_sql": "SELECT order_month, ROUND(SUM(net_amount), 2) AS total_revenue, ROUND(SUM(profit), 2) AS total_profit FROM orders WHERE status IN ('Completed', 'Pending') GROUP BY order_month ORDER BY order_month"
+  },
+  {
+    "id": "Q03",
+    "category": "receivables",
+    "question": "Which top 10 customers have the highest outstanding balances?",
+    "ground_truth_sql": "SELECT c.customer_name, ROUND(SUM(p.outstanding_balance), 2) AS total_outstanding FROM payments p JOIN customers c ON p.customer_id = c.customer_id GROUP BY c.customer_name HAVING SUM(p.outstanding_balance) > 0 ORDER BY total_outstanding DESC LIMIT 10"
+  },
+  {
+    "id": "Q04",
+    "category": "comparison",
+    "question": "Compare total revenue and profit across regions.",
+    "ground_truth_sql": "SELECT region, ROUND(SUM(net_amount), 2) AS total_revenue, ROUND(SUM(profit), 2) AS total_profit FROM orders WHERE status IN ('Completed', 'Pending') GROUP BY region ORDER BY total_revenue DESC"
+  },
+  {
+    "id": "Q05",
+    "category": "category",
+    "question": "Compare revenue and profit by product category.",
+    "ground_truth_sql": "SELECT p.category, ROUND(SUM(oi.line_revenue), 2) AS total_revenue, ROUND(SUM(oi.line_profit), 2) AS total_profit FROM order_items oi JOIN products p ON oi.product_id = p.product_id JOIN orders o ON oi.order_id = o.order_id WHERE o.status IN ('Completed', 'Pending') GROUP BY p.category ORDER BY total_revenue DESC"
+  },
+  {
+    "id": "Q06",
+    "category": "channel",
+    "question": "How many orders and how much revenue came from each sales channel?",
+    "ground_truth_sql": "SELECT channel, COUNT(*) AS order_count, ROUND(SUM(net_amount), 2) AS total_revenue FROM orders WHERE status IN ('Completed', 'Pending') GROUP BY channel ORDER BY total_revenue DESC"
+  },
+  {
+    "id": "Q07",
+    "category": "payments",
+    "question": "Break down payments by payment status with counts and total outstanding balance.",
+    "ground_truth_sql": "SELECT payment_status, COUNT(*) AS payment_count, ROUND(SUM(outstanding_balance), 2) AS total_outstanding FROM payments GROUP BY payment_status ORDER BY payment_count DESC"
+  },
+  {
+    "id": "Q08",
+    "category": "anomaly",
+    "question": "Show the top 5 month and region pairs with the highest discount percentage.",
+    "ground_truth_sql": "SELECT order_month, region, ROUND(SUM(discount_amount) * 100.0 / NULLIF(SUM(gross_amount), 0), 2) AS discount_pct FROM orders WHERE status IN ('Completed', 'Pending') GROUP BY order_month, region ORDER BY discount_pct DESC LIMIT 5"
+  },
+  {
+    "id": "Q09",
+    "category": "segment",
+    "question": "Compare order count, total revenue, and average order value across customer segments.",
+    "ground_truth_sql": "SELECT c.segment, COUNT(*) AS order_count, ROUND(SUM(o.net_amount), 2) AS total_revenue, ROUND(AVG(o.net_amount), 2) AS avg_order_value FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status IN ('Completed', 'Pending') GROUP BY c.segment ORDER BY total_revenue DESC"
+  },
+  {
+    "id": "Q10",
+    "category": "operations",
+    "question": "Show the count of orders by order status.",
+    "ground_truth_sql": "SELECT status, COUNT(*) AS order_count FROM orders GROUP BY status ORDER BY order_count DESC"
+  },
+  {
+    "id": "Q11",
+    "category": "payments",
+    "question": "Compare total amount paid across payment methods.",
+    "ground_truth_sql": "SELECT payment_method, ROUND(SUM(amount_paid), 2) AS total_paid FROM payments GROUP BY payment_method ORDER BY total_paid DESC"
+  },
+  {
+    "id": "Q12",
+    "category": "ranking",
+    "question": "Which 5 Enterprise customers generated the highest profit?",
+    "ground_truth_sql": "SELECT c.customer_name, ROUND(SUM(o.profit), 2) AS total_profit FROM orders o JOIN customers c ON o.customer_id = c.customer_id WHERE o.status IN ('Completed', 'Pending') AND c.segment = 'Enterprise' GROUP BY c.customer_name ORDER BY total_profit DESC LIMIT 5"
+  }
+]

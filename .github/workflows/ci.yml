@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Lint with Ruff
+        run: uv run ruff check backend frontend scripts tests
+
+      - name: Generate synthetic dataset
+        run: uv run python -m scripts.generate_dataset
+
+      - name: Run automated tests
+        run: uv run pytest -q --disable-warnings
+
+      - name: Run deterministic evaluation
+        run: uv run python -m scripts.run_eval --mode mock
